@@ -38,7 +38,7 @@ const Navbar: React.FC = () => {
       className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-6 md:px-12"
     >
       <a href="/" className="text-xl font-bold tracking-tighter hover-trigger flex items-center">
-        <img src="./images/logo.png" alt="Logo" width={150} />
+        <img src="/images/logo.png" alt="Logo" width={150} />
       </a>
 
       <div className="hidden md:flex gap-8 backdrop-blur-md bg-white/[0.02] border border-white/5 border-0.5 px-6 py-2.5 rounded-full shadow-lg">

@@ -106,16 +106,18 @@ const CVPage: React.FC<CVPageProps> = ({ onClose }) => {
                                 { title: "Software & Tools", skills: "Git | GitHub | Vite | Webpack | Babel | ESLint | Prettier | Figma | Cursor IDE | Bolt IDE" },
                                 { title: "Soft Skills", skills: "Technical Leadership & Mentorship | Cross-Functional Collaboration | Problem-Solving" }
                             ].map((group, idx) => (
-                                <div key={idx} className="p-6 border border-white/5 bg-white/[0.015] rounded-2xl hover:bg-white/[0.03] transition-colors">
+                                <div key={idx} className="p-6 border border-white/5 bg-white/[0.015] rounded-2xl hover:bg-white/[0.03] transition-colors overflow-hidden">
                                     <h4 className="text-white text-sm font-medium mb-4 tracking-wide">{group.title}</h4>
-                                    <p className="text-zinc-400 text-xs font-light leading-relaxed tracking-wide">
-                                        {group.skills.split(' | ').map((skill, i, arr) => (
-                                            <React.Fragment key={skill}>
-                                                <span className="text-zinc-300">{skill}</span>
-                                                {i < arr.length - 1 && <span className="text-pink-500/50 mx-2">|</span>}
-                                            </React.Fragment>
+                                    <div className="flex flex-wrap gap-2">
+                                        {group.skills.split(' | ').map((skill) => (
+                                            <span
+                                                key={skill}
+                                                className="px-2.5 py-1 text-[10px] font-light tracking-wide text-zinc-300 bg-white/[0.04] border border-white/[0.06] rounded-full whitespace-nowrap"
+                                            >
+                                                {skill}
+                                            </span>
                                         ))}
-                                    </p>
+                                    </div>
                                 </div>
                             ))}
                         </div>

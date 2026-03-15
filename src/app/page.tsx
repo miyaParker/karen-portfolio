@@ -1,18 +1,22 @@
+"use client";
 
 import React, { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Lenis from '@studio-freight/lenis';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import ProjectGallery from './components/ProjectGallery';
-import TechStack from './components/TechStack';
-import Contact from './components/Contact';
-import CustomCursor from './components/CustomCursor';
+import Navbar from '@/src/components/Navbar';
+import Hero from '@/src/components/Hero';
+
+// Lazy-load heavy below-the-fold sections — they are code-split into
+// separate chunks and only fetched after the Hero is painted.
+const ProjectGallery = dynamic(() => import('@/src/components/ProjectGallery'), { ssr: false });
+const TechStack = dynamic(() => import('@/src/components/TechStack'), { ssr: false });
+const Contact = dynamic(() => import('@/src/components/Contact'), { ssr: false });
+const CustomCursor = dynamic(() => import('@/src/components/CustomCursor'), { ssr: false });
 
 const App: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Initialize Lenis for smooth scrolling
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -27,26 +31,27 @@ const App: React.FC = () => {
     lenisRef.current = lenis;
     (window as any).lenis = lenis;
 
+    let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       delete (window as any).lenis;
     };
   }, []);
 
   return (
-    <div className="relative bg-black text-zinc-100 min-h-screen selection:bg-pink-500/20 selection:text-pink-100">
+    <div className="relative min-h-screen">
       <CustomCursor />
       <Navbar />
       <main>
         <Hero />
-        <section id="projects" className="py-10 ">
+        <section id="projects" className="py-10">
           <ProjectGallery />
         </section>
         <section id="tech" className="py-20 md:py-32">
@@ -59,3 +64,4 @@ const App: React.FC = () => {
 };
 
 export default App;
+
