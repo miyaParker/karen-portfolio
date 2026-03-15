@@ -1,5 +1,5 @@
 
-import { Project, Experience, TechItem } from '../types';
+import { Project, TechItem } from '../types';
 
 export const PROJECTS: Project[] = [
   {
